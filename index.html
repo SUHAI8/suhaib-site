@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suhaib users</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-red: #f00;
+            --neon-green: #0f0;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden; /* يمنع ظهور الخطوط البيضاء الجانبية */
+            overflow-y: auto;   /* يسمح بالصعود والنزول */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* خلفية خفيفة جداً لمنع التعليق */
+        #cyber-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* اسم صهيب بتصميم الشعار وتوهج ناعم */
+        .suhaib-header {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .suhaib-header h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -6px;
+            text-shadow: 0 0 10px var(--neon-red);
+            z-index: 2;
+            position: relative;
+        }
+
+        .glow-soft {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130%; height: 120%;
+            background: radial-gradient(circle, var(--neon-red) 0%, transparent 70%);
+            filter: blur(30px); /* ميزان التوهج: ناعم وليس انفجار */
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .typing-text {
+            color: var(--neon-green);
+            font-family: 'Courier New', monospace;
+            margin: 30px 0 50px 0;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* ترتيب الأزرار العامودي */
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .neon-btn {
+            text-decoration: none;
+            padding: 20px;
+            border: 2px solid;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .insta { color: #f0f; border-color: #f0f; box-shadow: 0 0 10px rgba(255, 0, 255, 0.2); }
+        .tele { color: #0cf; border-color: #0cf; box-shadow: 0 0 10px rgba(0, 204, 255, 0.2); }
+        .disc { color: #5865F2; border-color: #5865F2; box-shadow: 0 0 10px rgba(88, 101, 242, 0.2); }
+        .twit { color: #fff; border-color: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
+
+        .neon-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px currentColor;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .system-footer {
+            margin-top: 60px;
+            color: #444;
+            font-family: monospace;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cyber-canvas"></canvas>
+
+    <div class="main-content">
+        <div class="suhaib-header">
+            <h1>SUHAIB</h1>
+            <div class="glow-soft"></div>
+        </div>
+
+        <div class="typing-text" id="typewriter"></div>
+
+        <div class="links-stack">
+            <a href="https://www.instagram.com/8t48t_s/" target="_blank" class="neon-btn insta">
+                <i class="fab fa-instagram"></i> INSTAGRAM
+            </a>
+            <a href="https://t.me/su7ai8" target="_blank" class="neon-btn tele">
+                <i class="fab fa-telegram-plane"></i> TELEGRAM
+            </a>
+            <a href="https://discord.com/users/su7aib_" target="_blank" class="neon-btn disc">
+                <i class="fab fa-discord"></i> DISCORD
+            </a>
+            <a href="https://x.com/511S5B" target="_blank" class="neon-btn twit">
+                <i class="fab fa-x-twitter"></i> TWITTER / X
+            </a>
+        </div>
+
+        <div class="system-footer">
+            <div>SYSTEM ONLINE | <span id="clock"></span></div>
+            <div style="margin-top: 10px;">المطور : تاج راسك 💻</div>
+        </div>
+    </div>
+
+    <script>
+        // نظام الجزيئات الخفيف (Performance Optimized)
+        const canvas = document.getElementById('cyber-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = '#0f0';
+                ctx.beginPath(); ctx.arc(this.x, this.y, 1, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < 50; i++) particles.push(new Particle()); // عدد قليل للسلاسة
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.update(); p.draw();
+                for (let j = idx; j < particles.length; j++) {
+                    const dx = p.x - particles[j].x;
+                    const dy = p.y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 100) {
+                        ctx.strokeStyle = `rgba(0, 255, 0, ${0.2 - dist/500})`;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        init(); animate();
+
+        // تأثير الكتابة
+        const text = "> الاتصال بالموقع... [SUCCESS]✅";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++; setTimeout(typeWriter, 100);
+            }
+        }
+        typeWriter();
+
+        // ساعة النظام
+        setInterval(() => {
+            document.getElementById("clock").innerText = new Date().toLocaleTimeString();
+        }, 1000);
+    </script>
+</body>
+</html>
